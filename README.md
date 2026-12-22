@@ -1,77 +1,103 @@
 # HiDPI Lite
 
-**Make a non-Retina external monitor look like a Retina display on Apple Silicon Macs.**
+**Your monitor isn't blurry. Your Mac's scaling is.**
 
-On a 27" 2560×1440 monitor, macOS gives you two bad choices: native resolution (sharp
-but tiny text) or "1920×1080" (bigger but blurry). HiDPI Lite adds a third: everything
-at the size of 1920×1080, rendered at 3840×2160 and shrunk onto the panel — big *and*
-sharp, the way macOS treats 4K/5K displays.
+HiDPI Lite is a free menu bar app that makes text on a 1440p monitor big enough to read *and* sharp.
 
-It is a tiny menu bar app that does only this. No network access, no analytics, no
-auto-update. Free and open source (MIT).
+### [⬇ Download for Mac](https://github.com/joshipranay/hidpi-lite/releases/latest)
 
-> ⚠️ **Please read:** HiDPI Lite uses undocumented Apple features (a "virtual display"
-> mirrored onto your monitor). A future macOS update could break it. If your screen
-> ever looks wrong, press **⌃⌥⌘0** (Control-Option-Command-zero) to go back to native,
-> or quit the app — quitting always restores your monitor. No warranty.
+Free and open source. For Apple Silicon Macs (M1 or later).
 
-## Requirements
-- Mac with Apple Silicon (M1 or later). Tested on an M5 MacBook Air, macOS 27.2.
-- An external monitor **without** built-in Retina modes — typically 1440p or 1080p.
-  (4K/5K monitors already get Retina modes from macOS; the app ignores them.)
+![The same text before and with HiDPI Lite: blurry on the left, sharp on the right](images/before-after.png)
 
-## Install — choose one
+## Is this for you?
 
-### Option A: Download the app (easiest)
-1. Go to **[Releases](../../releases/latest)** and download `HiDPI-Lite-<version>.zip`.
-2. Double-click the zip, then drag **HiDPI Lite** into your **Applications** folder.
-3. Open it. macOS will block it the first time, because it isn't signed with a paid
-   Apple developer certificate:
-   - Click **Done** (not "Move to Bin").
-   - Open **System Settings → Privacy & Security**, scroll down, and next to
-     *"HiDPI Lite was blocked…"* click **Open Anyway**, then confirm with your password.
-4. A TV icon appears in your menu bar.
+If you plug a Mac into a 27" 1440p monitor, macOS makes you choose:
 
-### Option B: Build it yourself from source (no security warning)
-Needs Apple's free command line tools (`xcode-select --install`, ~1 GB, one time).
-```bash
-git clone <this repository's URL> hidpi-lite
-cd hidpi-lite
-bash install.sh
-```
-This builds the app on your Mac, installs it to `~/Applications`, and starts it.
-To update later: `git pull && bash install.sh`.
+| Your options | Comfortable size | Sharp |
+|---|:---:|:---:|
+| Monitor's native size | ✗ tiny | ✓ |
+| macOS "1920×1080" | ✓ | ✗ blurry |
+| **HiDPI Lite** | **✓** | **✓** |
 
-## Using it
-Click the TV icon in the menu bar (filled = sharp scaling on):
+It helps most on monitors that are not Retina, such as 1440p. 4K and 5K monitors already get sharp scaling from macOS, so you don't need it there.
+
+## One small menu
+
+![The HiDPI Lite menu with Larger, Medium, Smaller and Native text sizes](images/menu.png)
+
+- **Three sharp text sizes**, plus your monitor's normal setting.
+- **Keeps your refresh rate**, such as 120Hz.
+- **Remembers your setup** for each monitor, including where it sits next to your Mac.
+- **Hard to get stuck.** Every change undoes itself after 10 seconds unless you click **Keep**, and **⌃⌥⌘0** (Control-Option-Command-zero) takes you back to normal from any app.
+- **Private.** No network access, no tracking.
+
+## Install
+
+1. **[Download the latest version](https://github.com/joshipranay/hidpi-lite/releases/latest)** and double-click the zip.
+2. Drag **HiDPI Lite** into your **Applications** folder and open it.
+3. macOS will block it the first time. Click **Done**, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+
+A small screen icon appears in your menu bar. Click it and pick a size.
+
+**Why does macOS block it?** Apple charges developers a yearly fee to have apps checked, and this free app hasn't been through that. If you'd rather not bypass the warning, you can build the app from its source code (below).
+
+## Good to know
+
+- **It relies on undocumented Apple features**, so a future macOS update could break it. If the screen ever looks wrong, press **⌃⌥⌘0** or quit the app; quitting restores your monitor. There is no warranty.
+- **Windows may jump for a moment** when you change size.
+- **Tested on** an M5 MacBook Air with macOS 27.2 and one 27" 1440p Acer monitor. If you try another setup, please [tell me how it went](https://github.com/joshipranay/hidpi-lite/issues).
+
+## More details
+
+<details>
+<summary><b>What each menu item does</b></summary>
 
 | Menu item | What it does |
 |---|---|
-| **Text size → Larger / … / Native** | Three sharp sizes at 75%, 80% and 87.5% of your monitor's native size (on 2560×1440: looks like 1920×1080, 2048×1152, 2240×1260), or Native (app steps aside). |
-| **Refresh rate** | Your monitor's native rate (e.g. 120Hz) or 60Hz (cooler). |
-| **Back to native now** | Instantly back to native. Shortcut **⌃⌥⌘0** works from any app. |
-| **Launch at login** | On by default. |
-| **Open Log…** | Timestamped log, handy for bug reports. |
+| **Larger, Medium, Smaller** | Sharp text at 75%, 80% or 87.5% of your monitor's native size. On a 2560×1440 monitor that looks like 1920×1080, 2048×1152 or 2240×1260. |
+| **Native** | Your monitor's normal setting. The app steps aside. |
+| **Refresh rate** | Your monitor's fastest rate, or 60Hz to run cooler. |
+| **Back to native now** | Same as pressing ⌃⌥⌘0. |
+| **Settings** | Launch at login (on by default) and the log, which helps with bug reports. |
 
-After every change a **"Keep this display setting?"** box appears on your Mac's own
-screen. If you don't click **Keep** within 10 seconds, the previous setting comes back.
+</details>
 
-Your choice, refresh rate and screen arrangement are remembered per monitor, and
-survive sleep, lid close, unplugging and restarts.
+<details>
+<summary><b>Build it from source</b></summary>
 
-**Known limitation:** when switching text size, windows may jump once — macOS briefly
-repositions the screen and HiDPI Lite moves it back within about half a second.
+You need Apple's free command line tools (`xcode-select --install`, about 1 GB, one time).
 
-## Uninstall
-- **If you built from source:** run `bash uninstall.sh` in the project folder.
-- **If you downloaded the app:** download [`uninstall.sh`](uninstall.sh) and run
-  `bash uninstall.sh` in Terminal, or do it by hand:
-  1. Menu bar icon → **Quit HiDPI Lite** (your monitor returns to native).
-  2. Drag **HiDPI Lite** from Applications to the Bin.
-  3. In Terminal:
-     `rm -f ~/Library/LaunchAgents/local.hidpilite.plist; defaults delete local.hidpilite`
+```bash
+git clone https://github.com/joshipranay/hidpi-lite.git
+cd hidpi-lite
+bash install.sh
+```
 
-## How it works
+This builds the app on your Mac, installs it in `~/Applications` and starts it, with no security warning. To update later, run `git pull && bash install.sh`.
+
+</details>
+
+<details>
+<summary><b>Uninstall</b></summary>
+
+If you built it from source, run `bash uninstall.sh` in the project folder.
+
+If you downloaded it:
+
+1. Click the menu bar icon and choose **Quit HiDPI Lite**. Your monitor goes back to normal.
+2. Drag **HiDPI Lite** from Applications to the Bin.
+3. To remove its settings too, run this in Terminal:
+
+```bash
+rm -f ~/Library/LaunchAgents/local.hidpilite.plist; defaults delete local.hidpilite
+```
+
+</details>
+
+<details>
+<summary><b>How it works</b></summary>
+
 macOS only offers Retina ("HiDPI") modes to high-density displays. HiDPI Lite creates a
 virtual display (private `CGVirtualDisplay` API) that *does* offer Retina modes, and has
 your monitor hardware-mirror it. macOS renders at 2× and the display pipeline shrinks
@@ -84,7 +110,10 @@ itself are ignored and others are debounced; nothing is re-applied unless the sc
 actually differs from what you asked for. All private API declarations live in
 `Sources/PrivateShim`.
 
+</details>
+
 ## Credits
+
 Private API declarations and hotkey code adapted from
 [sammcj/force-hidpi](https://github.com/sammcj/force-hidpi) — MIT, © 2026 Sam McLeod.
-See `THIRD_PARTY_LICENSE-force-hidpi.txt`.
+See `THIRD_PARTY_LICENSE-force-hidpi.txt`. HiDPI Lite is MIT licensed; see [LICENSE](LICENSE).

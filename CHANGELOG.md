@@ -1,5 +1,11 @@
 # HiDPI Lite — Changelog
 
+## 0.5.0 — Friendlier menu (2026-12-22)
+- Every text size now has a name (Larger, Medium, Smaller, Native) and a colour icon whose
+  letter shrinks with the size; the "looks like" resolution moved to a second line.
+- The top line says in words whether sharp text is on, with the monitor's name below.
+- "Launch at login" and "Open Log…" moved into a Settings submenu.
+
 ## 0.4.0 — Ready to share (2026-12-11)
 - Text sizes now scale with each monitor's native resolution (75%, 80%, 87.5%), so they
   make sense on any non-Retina panel. On a 2560×1440 panel they are unchanged:

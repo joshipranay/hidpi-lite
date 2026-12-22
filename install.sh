@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 APP="$HOME/Applications/HiDPI Lite.app"
-VERSION="0.4.0"
+VERSION="0.5.0"
 
 if ! xcode-select -p >/dev/null 2>&1 || ! command -v swift >/dev/null 2>&1; then
   echo "Apple's command line tools are needed to build HiDPI Lite."
