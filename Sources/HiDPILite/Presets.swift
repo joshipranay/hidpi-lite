@@ -8,6 +8,16 @@ enum Preset: String, CaseIterable, Codable {
     case small  = "small"    // 87.5%: closest to native size
     case native = "native"
 
+    /// Name shown in the menu.
+    var title: String {
+        switch self {
+        case .large: return "Larger"
+        case .medium: return "Medium"
+        case .small: return "Smaller"
+        case .native: return "Native"
+        }
+    }
+
     var fraction: Double? {
         switch self {
         case .large: return 0.75

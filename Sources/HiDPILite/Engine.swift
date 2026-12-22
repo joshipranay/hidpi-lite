@@ -462,6 +462,9 @@ final class Engine {
         reconcile(reason: reason, enforceArrangement: false)
     }
 
+    /// True when sharp scaling is really in place, not just requested.
+    func isSharp(_ t: PhysicalDisplay) -> Bool { sessions[t.key].map { isSatisfied(t, $0) } ?? false }
+
     func statusLine(for t: PhysicalDisplay) -> String {
         let hz = Int(refresh(for: t))
         if let s = sessions[t.key], isSatisfied(t, s), let pt = preset(for: t).points(for: t) {
